@@ -366,9 +366,22 @@ FROM employee;
 SELECT doj,TIMESTAMPDIFF(YEAR,doj,CURDATE()) AS experience2
 FROM employee;
 
-SELECT *,doj,TIMESTAMPDIFF(YEAR,doj,DATE_SUB(CURDATE(), INTERVAL 2 YEAR)) AS experience2
+SELECT *,doj,
+TIMESTAMPDIFF(YEAR,doj,DATE_SUB(CURDATE(), INTERVAL 2 YEAR)) AS experience2
 FROM employee;
 
 -- 54. Display employees whose salary is above department average (can be attempted later with subqueries). 
+SELECT *
+FROM employee AS e
+WHERE salary > (
+SELECT AVG(salary) 
+FROM employee
+GROUP BY e.department) ;
 
 -- 55. Identify employees eligible for promotion (experience ≥ 5 and salary ≥ 50,000). 
+SELECT *,CASE
+WHEN experience >= 5 AND salary >= 50000 THEN "Eligible"
+ELSE "In-Eligible"
+END AS promotion_status
+FROM employee;
+
