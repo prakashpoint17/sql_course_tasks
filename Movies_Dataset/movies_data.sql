@@ -1,4 +1,4 @@
-create table movies
+create table MOVIES
 (
 rel_year int,
 mov_name varchar(100),

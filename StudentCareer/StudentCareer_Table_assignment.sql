@@ -348,11 +348,12 @@ FROM StudentCareer;
 -- Q37. Using a Common Table Expression (CTE), write an SQL query to display students whose CGPA is greater than the average CGPA of all students. 
 WITH avg_cgpa AS
 (
-	SELECT AVG(CGPA)
+	SELECT AVG(CGPA) AS a_cgpa
     FROM StudentCareer
 )
 SELECT *
-FROM StudentCareer;
+FROM StudentCareer
+WHERE CGPA > (SELECT a_cgpa FROM avg_cgpa);
 
 -- Q38. Using a Common Table Expression (CTE), write an SQL query to display the top 5 students with the highest expected salary. 
 WITH top_salary AS
@@ -461,8 +462,7 @@ WHERE Certifications > 2;
  SELECT *
  FROM StudentCareer
  WHERE Interest IN ("Artificial Intelligence")
- AND Programming_Skill IN ("Advanced")
- ;
+ AND Programming_Skill IN ("Advanced");
  
 -- Q48. Write an SQL query to display students who have both: 
 --  LinkedIn Profile = 'Yes'  
@@ -487,7 +487,6 @@ LIMIT 5;
 --  Department  
 --  Expected_Salary  
 -- for students whose expected salary is greater than the average expected salary of their respective department. 
-
 
 WITH avg_salary
 AS (

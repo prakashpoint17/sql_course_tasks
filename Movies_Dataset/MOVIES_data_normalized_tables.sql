@@ -1,5 +1,7 @@
 USE movies_db;
 
+drop table movies;
+
 create table movies
 (
 rel_year int,
@@ -8,6 +10,8 @@ act_name varchar(50),
 lang varchar(30),
 dir_name varchar(100)
 );
+
+
 
 INSERT INTO movies VALUES
 (1960,'Kalathur Kannamma','Kamal Haasan','Tamil','A. Bhimsingh'),
@@ -1892,6 +1896,9 @@ INSERT INTO movies VALUES
 -- select movies table
 SELECT * FROM movies;
 
+drop table act_master;
+drop table lang_master;
+
 -- Create master table for actor (act_id <----> act_name relation)
 CREATE TABLE act_master(
 act_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -1995,7 +2002,7 @@ SELECT
 FROM movie_det AS m
 INNER JOIN lang_master AS l
 	ON m.lang_id = l.lang_id
-WHERE lang_name IN("Tamil");
+WHERE lang_name = "Tamil";
 
 -- 7.  Display distinct movie release languages. 
 SELECT DISTINCT l.lang_name
@@ -2003,11 +2010,18 @@ FROM movie_det AS m
 INNER JOIN lang_master AS l
 	ON m.lang_id = l.lang_id;
 
+SELECT lang_name
+FROM lang_master;
+
 -- 8.  Show unique actor names from the table. 
 SELECT DISTINCT a.act_name
 FROM movie_det AS m
 INNER JOIN act_master AS a
 	ON m.act_id = a.act_id;
+
+SELECT act_name
+FROM act_master;
+
 
 -- 9.  Show all movies whose name starts with the letter ‘K’. 
 SELECT * 
@@ -2048,6 +2062,20 @@ INNER JOIN lang_master AS l
 ORDER BY rel_year DESC
 LIMIT 10;
 
+SELECT 
+	m.rel_year,
+	m.mov_name,
+	a.act_name,
+	l.lang_name
+FROM movie_det AS m
+INNER JOIN act_master as a
+	ON m.act_id = a.act_id
+INNER JOIN lang_master as l
+	ON m.lang_id = l.lang_id
+ORDER BY rel_year DESC
+LIMIT 10
+;
+
 -- 14. List old (earliest) 10 movies. 
 SELECT 
 	m.rel_year,
@@ -2060,7 +2088,7 @@ INNER JOIN act_master AS a
 	ON m.act_id = a.act_id
 INNER JOIN lang_master AS l
 	ON m.lang_id = l.lang_id
-ORDER BY rel_year
+ORDER BY rel_year 
 LIMIT 10;
 
 -- 15. Show movies where actor_name contains the word “Khan”. 
@@ -2071,7 +2099,7 @@ SELECT
 FROM movie_det AS m
 INNER JOIN act_master AS a
 	ON m.act_id = a.act_id
-WHERE act_name LIKE "%Khan%";
+WHERE act_name LIKE "%Vij%";
 
 -- C. Aggregate Functions 
 -- 16. Count the total number of movies in the table. 
@@ -2103,11 +2131,14 @@ FROM movie_det AS m
 GROUP BY rel_year;
 
 -- 21. Identify the year with the highest number of movie releases. 
-SELECT rel_year,COUNT(*)
+SELECT rel_year,COUNT(*) AS mov_count
 FROM movie_det AS m
 GROUP BY rel_year
-ORDER BY COUNT(*) DESC
+ORDER BY mov_count DESC
 LIMIT 1;
+
+SELECT COUNT(*)
+FROM movie_det;
 
 -- 22. Find the actor who acted in the most movies.
 SELECT act_name,COUNT(*)
@@ -2156,11 +2187,26 @@ GROUP BY rel_year
 HAVING COUNT(*) > 50;
 
 -- 28. List actors who have worked in more than 3 languages. 
-SELECT act_name,COUNT(Distinct lang_name)
+SELECT act_name,DISTINCT lang_name
 FROM movie_det As m
 INNER JOIN act_master as a
 	ON m.act_id = a.act_id
 INNER JOIN lang_master as l
 	ON m.lang_id = l.lang_id
 GROUP BY act_name
-HAVING COUNT(Distinct lang_name) > 3;
+HAVING act_name = "Rajinikanth";
+
+HAVING count_lang > 3;
+
+SELECT 
+	a.act_name,
+	l.lang_name,
+	m.mov_name
+FROM movie_det As m
+INNER JOIN act_master as a
+	ON m.act_id = a.act_id
+INNER JOIN lang_master as l
+	ON m.lang_id = l.lang_id 
+WHERE act_name = "Rajinikanth"
+ORDER BY lang_name  ;
+
