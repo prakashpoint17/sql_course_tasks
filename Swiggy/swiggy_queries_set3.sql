@@ -96,7 +96,7 @@ GROUP BY o.CustomerID;
 SELECT 
     *,
     LAG(Amount)
-    OVER (ORDER BY Amount DESC)
+    OVER (ORDER BY PaymentId)
     AS Prev_record
 FROM Payments;
 
@@ -104,11 +104,11 @@ FROM Payments;
 SELECT 
     *,
     LEAD(Amount)
-    OVER (ORDER BY Amount DESC)
+    OVER (ORDER BY PaymentId)
     AS Prev_record
 FROM Payments;
 
--- 127.  Calculate the running total of completed payments. 
+-- 127.  Calculate the running total of completed payments. OR cumulative total
 SELECT 
     SUM(Amount) AS running_total_amt
 FROM Payments
@@ -456,11 +456,11 @@ FROM cont_perc;
 
 -- 147.  Display customers who have placed more than five orders.  
 SELECT 
-    CustomerID,
-    COUNT(OrderID) AS orders_count
-FROM Orders
-GROUP BY CustomerID
-HAVING COUNT(OrderID) > 5;
+    o.CustomerID,
+    COUNT(o.OrderID)
+FROM Orders AS o
+GROUP BY o.CustomerID
+HAVING COUNT(o.OrderID) >= 5;
 
 -- 148.  Display customers who have ordered from more than one restaurant.  
 SELECT 
@@ -471,7 +471,61 @@ GROUP BY CustomerID
 HAVING COUNT(RestaurantID) > 1;
 
 -- 149.  Prepare a KPI dashboard showing total customers, restaurants, orders, completed payments, and reviews.  
-SELECT 
-    COUNT(c.CustomerID),
+
+WITH cus_tab AS
+(SELECT
+    COUNT(*) AS cus_count
+FROM Customers),
+res_tab AS
+(SELECT
+    COUNT(*) AS res_count
+FROM Restaurants),
+order_tab AS
+(SELECT
+    COUNT(*) AS orders_count
+FROM Orders),
+payment_tab AS 
+(SELECT
+    COUNT(*) AS completed_payments
+FROM Payments
+WHERE PaymentStatus = "Success"),
+rew_tab AS
+(SELECT
+    COUNT(*) As review_count
+FROM Reviews)
+SELECT * FROM 
+cus_tab,res_tab,order_tab,payment_tab,rew_tab;
 
 -- 150.  Prepare an executive business report showing restaurant name, total orders, total revenue, average customer rating, and average delivery time. 
+SELECT
+    r.RestaurantID,
+    r.RestaurantName,
+    COUNT(o.OrderID),
+    SUM(TotalAmount),
+    ROUND(AVG(Rating),1),
+    SEC_TO_TIME(AVG(TIME_TO_SEC(TIMEDIFF(DeliveryTime,AssignedTime))))
+FROM Restaurants AS r 
+INNER JOIN Orders AS o 
+    ON o.RestaurantID = r.RestaurantID
+INNER JOIN Delivery AS d 
+    ON o.OrderID = d.OrderID
+GROUP BY r.RestaurantID,r.RestaurantName;
+
+
+SELECT
+    r.RestaurantID,
+    r.RestaurantName,
+    COUNT(o.OrderID),
+    SUM(TotalAmount),
+    ROUND(AVG(Rating),1),
+    SEC_TO_TIME(AVG(TIMEDIFF(d.DeliveryTime,d.AssignedTime)))
+FROM Restaurants AS r 
+INNER JOIN Orders AS o 
+    ON o.RestaurantID = r.RestaurantID
+INNER JOIN Delivery AS d 
+    ON o.OrderID = d.OrderID
+GROUP BY r.RestaurantID,r.RestaurantName;
+
+SELECT 
+    SEC_TO_TIME(AVG(TIME_TO_SEC(TIMEDIFF(DeliveryTime,AssignedTime))))
+FROM Delivery;
