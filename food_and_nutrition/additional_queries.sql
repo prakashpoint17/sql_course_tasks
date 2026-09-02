@@ -1,0 +1,80 @@
+-- BEGINNER
+-- 1. Display all foods.
+-- 2. Display FoodName, FoodGroup and CaloriesPer100g.
+-- 3. Find foods containing more than 10 g protein per 100 g.
+-- 4. Find foods containing at least 5 g fiber per 100 g.
+-- 5. Display foods with fewer than 100 calories per 100 g.
+-- 6. Display all food categories.
+-- 7. Count the number of foods.
+-- 8. Count foods in each food category.
+-- 9. Find average calories per food category.
+-- 10. Find the highest-calorie food.
+-- 11. Find the lowest-calorie food.
+-- 12. List foods alphabetically.
+-- 13. List the 10 foods with highest protein.
+-- 14. Find foods whose name contains 'Bean'.
+-- 15. Display all health conditions.
+-- 16. Count health conditions by ConditionGroup.
+-- 17. Display all dietary goals.
+-- 18. Find all foods associated with Type 2 Diabetes.
+-- 19. Find all foods associated with Bone Health.
+-- 20. Find all foods associated with Cardiovascular Risk.
+
+-- INTERMEDIATE
+-- 21. Join Foods and Food_Categories to show FoodName and CategoryName.
+-- 22. Join Foods, Food_Health_Benefits and Health_Conditions.
+-- 23. Find foods associated with Hypertension and show SuitabilityScore.
+-- 24. Find average SuitabilityScore for each health condition.
+-- 25. Find average SuitabilityScore for each dietary goal.
+-- 26. Find conditions having more than 5 mapped foods.
+-- 27. Find the top 10 foods by fiber.
+-- 28. Find foods with at least 5 g fiber and 10 g protein.
+-- 29. Find foods with omega-3 above 1 g per 100 g.
+-- 30. Find foods associated with a health condition and dietary goal.
+-- 31. Count mapped foods for each health condition.
+-- 32. Find top 3 foods per condition using ROW_NUMBER().
+-- 33. Find top 3 foods per condition using RANK().
+-- 34. Compare RANK() and DENSE_RANK().
+-- 35. Find conditions whose average score exceeds 70.
+-- 36. Find foods associated with more than one condition.
+-- 37. Find foods associated with both Diabetes and Cardiovascular Risk.
+-- 38. Find foods associated with Hypertension but not Diabetes.
+-- 39. Find highest-fiber food in each category.
+-- 40. Find average protein and fiber by category.
+-- 41. Find top 5 categories by average protein.
+-- 42. Classify foods as Low/Moderate/High Fiber using CASE.
+-- 43. Classify foods as Low/Moderate/High Protein using CASE.
+-- 44. Find foods appearing in at least 3 condition mappings.
+-- 45. Count dietary goals for each condition.
+
+-- ADVANCED
+-- 46. Use a CTE to return the top 3 foods for every condition.
+-- 47. Use DENSE_RANK() to identify tied top-scoring foods.
+-- 48. Calculate each food's percentage of all food-condition mappings.
+-- 49. Compare each food's fiber with its category average.
+-- 50. Find highest-protein food in every category using a window function.
+-- 51. Find highest-fiber food in every category using a window function.
+-- 52. Rank foods by SuitabilityScore within each ConditionGroup.
+-- 53. Find top 2 foods for every dietary goal.
+-- 54. Find conditions whose top food scores above 90.
+-- 55. Find foods ranking in the top 5 for at least 3 conditions.
+-- 56. Find foods mapped to both cardiovascular and metabolic conditions.
+-- 57. Find average score by EvidenceLevel and ConditionGroup.
+-- 58. Find the condition with the largest number of mapped foods.
+-- 59. Find the condition with the highest average SuitabilityScore.
+-- 60. Find the dietary goal appearing under the largest number of conditions.
+-- 61. Use a CTE to calculate a NutritionDensityScore from protein, fiber and calories.
+-- 62. Rank foods by NutritionDensityScore within category.
+-- 63. Compare each food's protein with its category average.
+-- 64. Find foods above category-average fiber and below category-average calories.
+-- 65. Create CASE-based flags for high fiber, protein and omega-3.
+-- 66. Use conditional aggregation to count nutritional criteria.
+-- 67. Use a correlated subquery to find foods above average fiber.
+-- 68. Use a correlated subquery to find the highest-scoring food per condition.
+-- 69. Create a view showing the top-ranked food for each condition.
+-- 70. Create a view showing category nutrition statistics.
+-- 71. Return each condition with its top 3 foods as a comma-separated list.
+-- 72. Find foods having both serving and health-mapping records.
+-- 73. Find foods with no health-condition mapping.
+-- 74. Find conditions with no associated dietary goal.
+-- 75. Produce a final report: Condition, Goal, Top Food, Score, EvidenceLevel.
